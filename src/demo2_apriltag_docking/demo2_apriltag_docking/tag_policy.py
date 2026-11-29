@@ -30,7 +30,7 @@ class GateResult:
 
 
 def _is_finite_number(value):
-    """True for a real number that a comparison can be trusted with."""
+    """Return True for a real number a comparison can be trusted with."""
     return (
         isinstance(value, (int, float))
         and not isinstance(value, bool)
