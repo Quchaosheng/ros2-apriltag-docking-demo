@@ -330,8 +330,11 @@ def test_rejects_non_integer_hamming(gate, hamming):
 def test_non_finite_sample_cannot_confirm_or_preserve_progress(gate):
     # One good frame, then a NaN frame, then another good frame: the run has to
     # start over rather than treat the bad sample as the middle confirmation.
-    assert gate.evaluate([make_detection()], 1.0).reason == 'CONFIRMING'
-    assert gate.evaluate([make_detection(margin=float('nan'))], 1.05).reason == 'NON_FINITE'
-    third = gate.evaluate([make_detection()], 1.1)
+    # Each good frame carries its own source stamp so the run is not confused
+    # with a replay of one observation.
+    assert gate.evaluate([make_detection(stamp=1.0)], 1.0).reason == 'CONFIRMING'
+    assert gate.evaluate(
+        [make_detection(stamp=1.05, margin=float('nan'))], 1.05).reason == 'NON_FINITE'
+    third = gate.evaluate([make_detection(stamp=1.1)], 1.1)
     assert third.reason == 'CONFIRMING'
     assert third.accepted is False
