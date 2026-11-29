@@ -53,8 +53,11 @@ class TaskPolicy:
 
     @property
     def request_id(self):
-        """Identifies the request in flight, so a late callback can tell whether
-        it still belongs to the current one."""
+        """Identify the request in flight.
+
+        A late callback can then tell whether it still belongs to the current
+        one.
+        """
         return self._request_id
 
     def mark_active(self):

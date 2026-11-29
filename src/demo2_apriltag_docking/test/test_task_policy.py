@@ -236,6 +236,7 @@ class FakeGoalHandle:
     """Stands in for the handle the action client produces on acceptance."""
 
     def __init__(self):
+        self.accepted = True
         self.cancelled = 0
 
     def cancel_goal_async(self):
@@ -243,6 +244,7 @@ class FakeGoalHandle:
 
     def get_result_async(self):
         class _Future:
+
             def add_done_callback(self, _callback):
                 pass
 
@@ -318,6 +320,7 @@ def test_bridge_cancel_service_without_a_handle_latches_instead_of_failing():
 
 def _accepted_future(handle):
     class _Future:
+
         def result(self):
             return handle
 
